@@ -42,7 +42,6 @@ flowchart TB
   common -->|billing-monitor, common-api<br/>read billing export| sys
   common -->|app SAs use<br/>Vertex AI / Firestore| ai
   common -->|common-api reads allowed_users<br/>and sends FCM push| ureuzy
-  common -->|finance-api reads and writes<br/>finance_users| ureuzy
   billing -->|export| sys
 ```
 
