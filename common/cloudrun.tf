@@ -95,6 +95,26 @@ import {
   to = google_cloud_run_v2_service.common_api
 }
 
+resource "google_cloud_run_v2_service" "finance_api" {
+  name                = "finance-api"
+  location            = "asia-northeast1"
+  ingress             = "INGRESS_TRAFFIC_ALL"
+  deletion_protection = false
+  template {}
+  lifecycle {
+    ignore_changes = [
+      client,
+      client_version,
+      template[0]
+    ]
+  }
+}
+# define: https://github.com/ureuzy/cloud_functions/blob/main/finance-api/service.yaml
+import {
+  id = "projects/ureuzy-common/locations/asia-northeast1/services/finance-api"
+  to = google_cloud_run_v2_service.finance_api
+}
+
 resource "google_cloud_run_v2_job" "ai_reporter" {
   name                = "ai-reporter"
   location            = "asia-northeast1"
