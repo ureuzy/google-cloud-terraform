@@ -470,3 +470,13 @@ resource "google_storage_bucket_iam_member" "finance_api" {
   member = "serviceAccount:${google_service_account.service_accounts["finance-api"].email}"
 }
 
+# 家計アプリ (finance.ureuzy.io) の画面がブラウザから直に呼ぶので、だれでも届くようにする。
+# 使える人かどうかは、finance-api が Firebase の ID トークンと Firestore の finance_users で確かめる (トークンがなければ 401)
+resource "google_cloud_run_v2_service_iam_member" "finance_api_public" {
+  project  = google_cloud_run_v2_service.finance_api.project
+  location = google_cloud_run_v2_service.finance_api.location
+  name     = google_cloud_run_v2_service.finance_api.name
+  role     = "roles/run.invoker"
+  member   = "allUsers"
+}
+
