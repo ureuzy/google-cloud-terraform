@@ -461,3 +461,12 @@ resource "google_storage_bucket_iam_member" "cloudbuild_build_cache" {
     expression  = "resource.name.startsWith(\"projects/_/buckets/${google_storage_bucket.cache.name}/objects/build-cache/\")"
   }
 }
+
+# For finance-api SA Permissions
+# 家計アプリのデータのバケットだけを読み書きする (ほかのバケットには触れない)
+resource "google_storage_bucket_iam_member" "finance_api" {
+  bucket = google_storage_bucket.finance.name
+  role   = "roles/storage.objectAdmin"
+  member = "serviceAccount:${google_service_account.service_accounts["finance-api"].email}"
+}
+

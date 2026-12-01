@@ -281,3 +281,29 @@ resource "google_clouddeploy_target" "common_api" {
     location = "projects/${data.google_project.main.project_id}/locations/asia-northeast1"
   }
 }
+
+resource "google_clouddeploy_delivery_pipeline" "finance_api" {
+  location    = "asia-northeast1"
+  name        = "finance-api-pipeline"
+  description = "Delivery pipeline for finance-api Cloud Run Service"
+
+  serial_pipeline {
+    stages {
+      target_id = google_clouddeploy_target.finance_api.name
+    }
+  }
+}
+
+resource "google_clouddeploy_target" "finance_api" {
+  location    = "asia-northeast1"
+  name        = "finance-api-target"
+  description = "Target for finance-api Cloud Run Service"
+  execution_configs {
+    usages          = ["RENDER", "DEPLOY"]
+    service_account = google_service_account.service_accounts["clouddeploy"].email
+  }
+  run {
+    location = "projects/${data.google_project.main.project_id}/locations/asia-northeast1"
+  }
+}
+

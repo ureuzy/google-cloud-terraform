@@ -144,3 +144,40 @@ resource "google_secret_manager_secret_version" "photo_cdn_gcs_hmac" {
     secret    = google_storage_hmac_key.photo_cdn.secret
   })
 }
+
+# 家計アプリ (finance.ureuzy.io) のデータ (入れた明細・借入の残高・設定)。
+# 家族のアプリのデータとは分け、finance-api だけが読み書きできるようにする (common-api などからは読めない)。
+# 書き直すたびに古い版ができるので 7 日で消す (それまでは間違えて書き換えても戻せる)
+resource "google_storage_bucket" "finance" {
+  name                        = "ureuzy-finance"
+  location                    = "ASIA-NORTHEAST1"
+  storage_class               = "STANDARD"
+  uniform_bucket_level_access = true
+  public_access_prevention    = "enforced"
+  force_destroy               = false
+
+  versioning {
+    enabled = true
+  }
+
+  lifecycle_rule {
+    condition {
+      days_since_noncurrent_time = 7
+    }
+    action {
+      type = "Delete"
+    }
+  }
+
+  # 計算を速くするための置き場所 (消えても作り直す)
+  lifecycle_rule {
+    condition {
+      age            = 30
+      matches_prefix = ["cache/"]
+    }
+    action {
+      type = "Delete"
+    }
+  }
+}
+
