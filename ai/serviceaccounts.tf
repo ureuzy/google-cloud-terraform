@@ -12,3 +12,8 @@ data "google_service_account" "common_api" {
   account_id = "common-api"
   project    = "ureuzy-common"
 }
+
+data "google_service_account" "finance_api" {
+  account_id = "finance-api"
+  project    = "ureuzy-common"
+}
