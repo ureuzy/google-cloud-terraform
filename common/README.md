@@ -39,6 +39,7 @@ Common infrastructure resources for application workloads.
 | ai-sensei-event-handler | Service | - |
 | audit-alert | Service | - |
 | common-api | Service | - |
+| finance-api | Service | - (household finance app `finance.ureuzy.io`; its own bucket `ureuzy-finance`) |
 
 The `photo-cdn` Cloudflare Worker (cloud_functions `photo-cdn/`) is not on Cloud Run. Cloud Build deploys it with wrangler, using the `cloudflare-photo-cdn-token` secret, and gives it the `photo-cdn-gcs-hmac` and `photo-cdn-signing-key` secrets.
 
@@ -51,6 +52,7 @@ Original videos that the family re-uploads are not in Cloud Storage but in the C
 ```mermaid
 flowchart TB
   user(["Browser<br/>home.ureuzy.io"])
+  fuser(["Browser<br/>finance.ureuzy.io"])
   cfai(["Cloudflare Workers AI<br/>(cloudflare-terraform)"])
   r2[("Cloudflare R2<br/>ureuzy-family-originals<br/>(cloudflare-terraform)")]
   slack(["Slack"])
@@ -85,8 +87,10 @@ flowchart TB
         audit["audit-alert<br/>internal only"]
         api["common-api<br/>public"]
         handler["ai-sensei-event-handler<br/>public"]
+        finapi["finance-api<br/>public"]
       end
       photos[("GCS<br/>ureuzy-family-photos")]
+      findata[("GCS<br/>ureuzy-finance")]
       cache[("GCS<br/>ureuzy-odekake-cache")]
       gapis["Maps / Places / Routes /<br/>YouTube APIs"]
     end
@@ -118,6 +122,7 @@ flowchart TB
   api -->|usage page| awsbill & cfbill
 
   user --> api
+  fuser --> finapi --> findata
   user -->|signed URL| photos & r2
   user -->|Maps JS key| gapis
   slack -->|events| handler

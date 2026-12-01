@@ -275,3 +275,28 @@ resource "google_cloudbuild_trigger" "photo_cdn" {
   ignored_files  = ["photo-cdn/**/*.md"]
   filename       = "photo-cdn/cloudbuild.yaml"
 }
+
+# 家計アプリの API。common-api と同じ形 (テスト → イメージ → Cloud Deploy)
+resource "google_cloudbuild_trigger" "finance_api" {
+  location        = "asia-northeast1"
+  name            = "finance-api"
+  service_account = google_service_account.service_accounts["cloudbuild"].id
+
+  repository_event_config {
+    repository = google_cloudbuildv2_repository.cloud_functions.id
+    push {
+      branch = "^main$"
+    }
+  }
+  included_files = ["finance-api/**"]
+  ignored_files  = ["finance-api/**/*.md"]
+  filename       = "finance-api/cloudbuild.yaml"
+
+  substitutions = {
+    _REGION         = "asia-northeast1"
+    _CONTAINER_NAME = "finance-api"
+    _REPOSITORY     = google_artifact_registry_repository.common.name
+    _PIPELINE_NAME  = google_clouddeploy_delivery_pipeline.finance_api.name
+  }
+}
+
