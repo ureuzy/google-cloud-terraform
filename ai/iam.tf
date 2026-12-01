@@ -29,3 +29,13 @@ resource "google_project_iam_member" "common_api" {
   role    = each.value
   member  = "serviceAccount:${data.google_service_account.common_api.email}"
 }
+
+# For finance-api SA Permissions (家計アプリで、決まった形で読めない明細 (アメックスの CSV・PDF など) を Gemini に読ませる)
+resource "google_project_iam_member" "finance_api" {
+  for_each = toset([
+    "roles/aiplatform.user",
+  ])
+  project = data.google_project.main.project_id
+  role    = each.value
+  member  = "serviceAccount:${data.google_service_account.finance_api.email}"
+}
