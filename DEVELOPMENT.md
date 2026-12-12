@@ -112,10 +112,20 @@ Update the documentation in the same pull request as the code:
 | Files or resources in `organization/` or `ai/` | The Resources table in that directory's `README.md` |
 | Versions, workflow, or conventions | [README.md](README.md) Prerequisites, this file, and [AGENTS.md](AGENTS.md) |
 
-The diagrams are Mermaid. Check that they render before pushing, either in the GitHub preview or with:
+The Architecture diagram in `README.md` is a draw.io file, [docs/architecture.drawio.svg](docs/architecture.drawio.svg). It is an SVG that GitHub shows as an image, and it also holds the editable diagram.
+
+- Edit it in draw.io (the desktop app, app.diagrams.net, or the VS Code extension "Draw.io Integration") and save it under the same name. Keep the `.drawio.svg` ending, or the file stops being editable.
+- Use the icons from draw.io's Google Cloud library (`mxgraph.gcp2`).
+- Before pushing, check that it shows correctly, in the GitHub preview or by exporting it:
+
+  ```bash
+  drawio -x -f png -o /tmp/architecture.png docs/architecture.drawio.svg
+  ```
+
+Keep the root diagram at the project level: one box per project with its main services as icons, and arrows for how projects and outside services reach each other. Draw app-level detail in the workspace README.
+
+The diagrams in `common/README.md` are still Mermaid. Check that they render before pushing, either in the GitHub preview or with:
 
 ```bash
 npx -y @mermaid-js/mermaid-cli -i diagram.mmd -o diagram.png
 ```
-
-Keep the root diagram at the project level: one box per project and arrows only for relationships between projects. Draw app-level detail in the workspace README.
