@@ -16,7 +16,7 @@ Instructions for coding agents working in this repository. The full conventions 
   - the Resources table in the workspace's `README.md` when you add or rename files
   - `DEVELOPMENT.md` and this file when a convention changes
 
-  The root Architecture diagram is `docs/architecture.drawio.svg` (draw.io). Keep the `.drawio.svg` name so it stays editable, and check that it renders (`drawio -x -f png -o /tmp/architecture.png docs/architecture.drawio.svg`). Check that every Mermaid diagram you edit in `common/README.md` renders (`npx -y @mermaid-js/mermaid-cli -i <file>.mmd -o <file>.png`).
+  The diagrams are draw.io files in `docs/` (`architecture.drawio.svg`, `common-runtime.drawio.svg`, `common-cicd.drawio.svg`), drawn with service icons. Keep the `.drawio.svg` names so they stay editable, do not add Mermaid diagrams, and check that each renders (`drawio -x -f png -o /tmp/diagram.png docs/<name>.drawio.svg`).
 - Put each resource in the project whose role it matches. See the project table in "Where things go" in `DEVELOPMENT.md`. In short:
   - `ureuzy-org-system`: org-wide governance (Workload Identity, aggregated logs, billing export)
   - `ureuzy-common`: everything that runs code, plus every service account
