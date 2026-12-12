@@ -7,7 +7,7 @@ Google Cloud Platform infrastructure managed with Terraform, using Terraform Clo
 | Directory | Workspace | GCP Project | Purpose |
 |-----------|-----------|-------------|---------|
 | [organization/](organization/) | `google-cloud-terraform-organization` | `ureuzy-org-system` | Org policies, projects, billing, logging, workload identity |
-| [common/](common/) | `google-cloud-terraform-common` | `ureuzy-common` | Cloud Run, Cloud Build/Deploy, GKE, secrets, storage |
+| [common/](common/) | `google-cloud-terraform-common` | `ureuzy-common` | Cloud Run, Workflows, Cloud Build/Deploy, secrets, storage |
 | [ai/](ai/) | `google-cloud-terraform-ai` | `ureuzy-ai` | Firestore, AI Platform permissions |
 
 Each directory is an independent Terraform root module with its own state.
